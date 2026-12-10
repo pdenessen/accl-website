@@ -1,6 +1,6 @@
 # Sveltia CMS configuration: https://sveltiacms.app/docs
 # Editors open https://<site>/admin/ and sign in with GitHub.
-# Every save is a commit on main; Cloudflare Pages rebuilds the site in about a minute.
+# Every save is a commit on main; Cloudflare rebuilds the site in about a minute.
 
 backend:
   name: github

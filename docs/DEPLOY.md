@@ -1,16 +1,25 @@
 # Deploy the POC to Cloudflare (accl.librenxt.eu)
 
-## 1. Pages project (5 min)
-1. Cloudflare dashboard > **Workers & Pages** > **Create** > **Pages** > **Connect to Git**.
-2. Authorize GitHub, pick `pdenessen/accl-website`, production branch **main**.
-3. Framework preset **Astro**. Build command `npm run build`, output `dist`.
-4. Environment variable `NODE_VERSION` = `22`. **Save and Deploy**.
-5. Check `https://accl-website.pages.dev` (name may differ).
+## 1. Worker project (Workers & Pages > Create > Continue with GitHub)
+Pick `pdenessen/accl-website`, then:
+
+| Field | Value |
+|---|---|
+| Project name | `accl-website` (must match `name` in `wrangler.jsonc`) |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | leave default |
+| Enable Preview builds | on (each branch gets a preview URL) |
+| Advanced settings > Production branch | `main` |
+| Advanced settings > Build variable | `NODE_VERSION` = `22` |
+
+**Deploy**. The site is then live on `https://accl-website.<your-account>.workers.dev`.
+Config is in `wrangler.jsonc` (static assets only, no server code).
 
 ## 2. Subdomain
-- Pages project > **Custom domains** > **Set up a domain** > `accl.librenxt.eu`.
-- If librenxt.eu DNS is on Cloudflare: the CNAME is added for you.
-- If not: at your DNS host add `CNAME accl -> accl-website.pages.dev`, then wait for the domain to turn **Active**.
+Worker > **Settings > Domains & Routes > Add > Custom domain** > `accl.librenxt.eu`.
+librenxt.eu must be a zone in the same Cloudflare account (Workers can't use an external CNAME).
+If it isn't, use the workers.dev URL for the POC.
 
 ## 3. CMS sign-in
 Quick test (you only): open `/admin/`, choose **Sign in with token**, paste a GitHub fine-grained token
@@ -26,7 +35,7 @@ For the secretary (GitHub button):
 5. The secretary needs a free GitHub account, added as collaborator (Write) on the repo.
 
 ## 4. Nightly rebuild (optional)
-Pages project > Settings > Builds > **Deploy hooks** > add hook for `main`.
+Worker > **Settings > Builds > Deploy Hooks** > name `nightly`, branch `main` > Create.
 Copy the URL into GitHub repo > Settings > Secrets > Actions > `CF_DEPLOY_HOOK`.
 
 ## 5. Photos

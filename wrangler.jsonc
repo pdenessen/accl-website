@@ -1,0 +1,14 @@
+{
+  // Static site served by Cloudflare Workers (static assets, no server code).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "accl-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /fr/about -> /fr/about/ (Astro builds folder/index.html pages)
+    "html_handling": "auto-trailing-slash",
+    // unknown URLs show dist/404.html with status 404
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,6 +1,6 @@
 # André Citroën Club Lëtzebuerg – website
 
-Static site built with [Astro](https://astro.build), edited with [Sveltia CMS](https://sveltiacms.app), hosted on Cloudflare Pages.
+Static site built with [Astro](https://astro.build), edited with [Sveltia CMS](https://sveltiacms.app), hosted on Cloudflare Workers (static assets).
 
 - Languages: FR (default), LB, EN, DE, NL. URLs: `/fr/…`, `/lb/…`, etc. `/` sends visitors to their browser language.
 - A page or event without a translation shows the French text with a "not translated yet" notice. LB pages are not translated yet on purpose (to be written by a native speaker).
@@ -46,10 +46,10 @@ public/admin/config.yml          CMS configuration
 
 Content imported from the WordPress site still links photos on `andre-citroen-club.lu`. Before the old site is switched off, run the **Copy photos from old site** workflow (Actions tab) once, or `npm run media:localize` locally. It downloads them to `public/media/wp/` and rewrites the links.
 
-### Cloudflare Pages settings
+### Cloudflare Workers settings
 
 - Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `NODE_VERSION=22`
+- Deploy command: `npx wrangler deploy` (config in `wrangler.jsonc`)
+- Build variable: `NODE_VERSION=22`
 
 Step by step: [docs/DEPLOY.md](docs/DEPLOY.md)

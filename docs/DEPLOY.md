@@ -40,3 +40,20 @@ Copy the URL into GitHub repo > Settings > Secrets > Actions > `CF_DEPLOY_HOOK`.
 
 ## 5. Photos
 GitHub > Actions > **Copy photos from old site** > Run workflow (once, before the old site goes offline).
+
+## 6. Auto-translate in the CMS
+Built into Sveltia CMS, no config change needed. The API key is entered in the CMS and stored in that browser only.
+
+1. Get a key, pick one:
+   - **Google Cloud Translation** (supports LB; 500,000 characters/month free): console.cloud.google.com > new project >
+     enable **Cloud Translation API** > Credentials > **Create API key** > restrict it to Cloud Translation API
+     and HTTP referrer `https://accl.librenxt.eu/*` (plus the workers.dev URL).
+   - Or **Anthropic (Claude)**: console.anthropic.com > API keys. Paid per use; usually better wording, incl. LB.
+   - DeepL is not offered by Sveltia (and has no Luxembourgish).
+2. In `/admin/`: open an entry, switch on the target languages (EN, DE, NL, LB) in the language menu.
+3. Click the **Translate** button in the pane header (fills empty fields from French), or the button
+   next to one field to redo just that field. Pick the service, paste the key once.
+4. Review and **Save**.
+
+Notes: LB machine output needs a native speaker's check before publishing. Each browser needs the key once
+(the secretary too). Dates, photos and prices are copied, not translated.

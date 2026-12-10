@@ -1,0 +1,24 @@
+---
+// Root: send visitors to their browser language, French by default.
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>André Citroën Club Lëtzebuerg</title>
+    <meta http-equiv="refresh" content="1; url=/fr/" />
+    <link rel="canonical" href="/fr/" />
+    <script is:inline>
+      (function () {
+        var supported = ['fr', 'lb', 'en', 'de', 'nl'];
+        var langs = navigator.languages || [navigator.language || 'fr'];
+        for (var i = 0; i < langs.length; i++) {
+          var l = (langs[i] || '').slice(0, 2).toLowerCase();
+          if (supported.indexOf(l) !== -1) { location.replace('/' + l + '/'); return; }
+        }
+        location.replace('/fr/');
+      })();
+    </script>
+  </head>
+  <body><p><a href="/fr/">André Citroën Club Lëtzebuerg</a></p></body>
+</html>

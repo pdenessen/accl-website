@@ -1,0 +1,19 @@
+# Run once from the Actions tab: copies photos from the old WordPress site into the repo.
+name: Copy photos from old site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  localize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/localize-media.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Copy photos from old WordPress site"
+          git push

@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import settings from '../../data/settings.json';
+import { langPaths, t, type Locale } from '../../i18n/ui';
+import { getPage } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+const { entry: page, fallback } = await getPage(lang, 'membership');
+const { Content } = await render(page);
+---
+<Base lang={lang} title={page.data.title} description={page.data.description} untranslated={fallback}>
+  <section class="wrap two-col">
+    <div>
+      <h1>{page.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </div>
+    <aside class="panel">
+      <dl class="facts">
+        <dt>{t(lang, 'membership.fee')}</dt><dd><strong>{settings.membership_fee}</strong></dd>
+        <dt>{t(lang, 'membership.bank')}</dt><dd>{settings.bank_name}<br /><code>{settings.iban}</code></dd>
+      </dl>
+      <p><a class="btn" href={settings.membership_form}>{t(lang, 'membership.form')}</a></p>
+      <p><a href={`mailto:${settings.email}`}>{t(lang, 'contact.write')}</a></p>
+    </aside>
+  </section>
+</Base>

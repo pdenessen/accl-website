@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import settings from '../../data/settings.json';
+import { formatDate, langPaths, path, t, type Locale } from '../../i18n/ui';
+import { getLocalized, getPage, today } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+
+const { entry: page, fallback } = await getPage(lang, 'home');
+const { Content } = await render(page);
+
+const events = (await getLocalized('events', lang))
+  .filter((e) => e.entry.data.date >= today())
+  .sort((a, b) => +a.entry.data.date - +b.entry.data.date);
+const next = events[0];
+
+const news = (await getLocalized('news', lang))
+  .sort((a, b) => +b.entry.data.date - +a.entry.data.date)
+  .slice(0, 2);
+
+const ads = (await getCollection('ads'))
+  .filter((a) => !a.data.sold && (!a.data.expires || a.data.expires >= today()))
+  .sort((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 3);
+---
+<Base lang={lang} title={settings.club_name} description={page.data.description} untranslated={fallback}>
+  <div class="hero">
+    <img src={settings.hero_image} alt="" fetchpriority="high" />
+    <div class="wrap">
+      <h1>{page.data.title}</h1>
+      <p>{page.data.description}</p>
+      <div class="actions">
+        <a class="btn" href={path(lang, 'membership')}>{t(lang, 'home.join')}</a>
+        <a class="btn btn-ghost" href={path(lang, 'events')}>{t(lang, 'home.allEvents')}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="highlights">
+      <div class="card"><div class="body">
+        <span class="tag">{t(lang, 'home.next')}</span>
+        {next ? (
+          <>
+            <span class="date-big">{formatDate(lang, next.entry.data.date, true)}</span>
+            <strong>{next.entry.data.title}</strong>
+            {next.entry.data.place && <span class="muted">{next.entry.data.place}</span>}
+          </>
+        ) : <p>{t(lang, 'home.noEvent')}</p>}
+        <a href={path(lang, 'events')}>{t(lang, 'home.allEvents')} →</a>
+      </div></div>
+      <div class="card"><div class="body">
+        <span class="tag">{t(lang, 'home.meeting')}</span>
+        <span class="date-big">{t(lang, 'home.meetingText')}</span>
+        <span class="muted">{settings.meeting_place}, {settings.meeting_address}</span>
+      </div></div>
+    </div>
+
+    <section class="prose">
+      <Content />
+    </section>
+
+    {news.length > 0 && (
+      <section>
+        <h2>{t(lang, 'home.latestNews')}</h2>
+        <div class="grid">
+          {news.map(({ entry, slug }) => (
+            <article class="card"><div class="body">
+              <span class="tag">{formatDate(lang, entry.data.date)}</span>
+              <h3><a href={path(lang, 'news', slug)}>{entry.data.title}</a></h3>
+              {entry.data.summary && <p>{entry.data.summary}</p>}
+            </div></article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {ads.length > 0 && (
+      <section>
+        <h2>{t(lang, 'home.latestAds')}</h2>
+        <div class="grid">
+          {ads.map((ad) => (
+            <article class="card">
+              {ad.data.images[0] && <img class="cover" src={ad.data.images[0]} alt="" loading="lazy" />}
+              <div class="body">
+                <h3><a href={path(lang, 'for-sale') + '#' + ad.id}>{ad.data.title}</a></h3>
+                {ad.data.price && <span class="price">{ad.data.price}</span>}
+              </div>
+            </article>
+          ))}
+        </div>
+        <p><a href={path(lang, 'for-sale')}>{t(lang, 'nav.forsale')} →</a></p>
+      </section>
+    )}
+  </div>
+</Base>

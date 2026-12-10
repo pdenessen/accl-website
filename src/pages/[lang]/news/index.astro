@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { formatDate, langPaths, path, t, type Locale } from '../../../i18n/ui';
+import { getLocalized } from '../../../lib/content';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+const news = (await getLocalized('news', lang)).sort((a, b) => +b.entry.data.date - +a.entry.data.date);
+---
+<Base lang={lang} title={t(lang, 'nav.news')}>
+  <section class="wrap">
+    <h1>{t(lang, 'nav.news')}</h1>
+    {news.length === 0 && <p>{t(lang, 'news.none')}</p>}
+    <div class="grid">
+      {news.map(({ entry, slug }) => (
+        <article class="card">
+          {entry.data.image && <img class="cover" src={entry.data.image} alt="" loading="lazy" />}
+          <div class="body">
+            <span class="tag">{formatDate(lang, entry.data.date)}</span>
+            <h3><a href={path(lang, 'news', slug)}>{entry.data.title}</a></h3>
+            {entry.data.summary && <p>{entry.data.summary}</p>}
+            <a href={path(lang, 'news', slug)}>{t(lang, 'news.readMore')} →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import settings from '../data/settings.json';
+import { htmlLang, localeNames, locales, path, t, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description?: string;
+  untranslated?: boolean;
+}
+const { lang, title, description, untranslated = false } = Astro.props;
+
+// Same page in the other languages: swap the first path segment.
+const rest = Astro.url.pathname.split('/').slice(2).join('/');
+const altUrl = (l: Locale) => `/${l}/${rest}`;
+const fullTitle = title === settings.club_name ? title : `${title} · ${settings.club_name}`;
+
+const nav = [
+  ['about', 'nav.about'],
+  ['events', 'nav.events'],
+  ['news', 'nav.news'],
+  ['gallery', 'nav.gallery'],
+  ['for-sale', 'nav.forsale'],
+  ['shop', 'nav.shop'],
+  ['contact', 'nav.contact'],
+] as const;
+const current = rest.split('/')[0];
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {locales.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(altUrl(l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(altUrl('fr'), Astro.site)} />
+    <link rel="icon" href={settings.logo} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:image" content={settings.hero_image} />
+    <meta name="theme-color" content="#13315c" />
+  </head>
+  <body>
+    <a class="skip" href="#main">↓</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={path(lang)}>
+          <img src={settings.logo} alt="" width="44" height="44" />
+          <span>André Citroën Club<br /><small>Lëtzebuerg</small></span>
+        </a>
+        <details class="menu">
+          <summary aria-label={t(lang, 'nav.menu')}><span class="burger" aria-hidden="true"></span><span class="sr">{t(lang, 'nav.menu')}</span></summary>
+          <nav aria-label={t(lang, 'nav.menu')}>
+            <ul>
+              {nav.map(([slug, key]) => (
+                <li><a href={path(lang, slug)} aria-current={current === slug ? 'page' : undefined}>{t(lang, key)}</a></li>
+              ))}
+              <li><a class="btn btn-small" href={path(lang, 'membership')}>{t(lang, 'nav.membership')}</a></li>
+            </ul>
+          </nav>
+        </details>
+        <nav class="langs" aria-label={t(lang, 'nav.language')}>
+          {locales.map((l) => (
+            <a href={altUrl(l)} hreflang={htmlLang[l]} lang={htmlLang[l]} title={localeNames[l]} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    {untranslated && <p class="notice wrap" role="note">{t(lang, 'notice.untranslated')}</p>}
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <strong>{settings.legal_name}</strong>
+          <p>{t(lang, 'footer.tagline')}</p>
+        </div>
+        <div>
+          <p>{settings.postal_address}<br />
+          <a href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a><br />
+          <a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+        </div>
+        <div>
+          <p><a href={path(lang, 'membership')}>{t(lang, 'nav.membership')}</a><br />
+          <a href={path(lang, 'privacy')}>{t(lang, 'nav.privacy')}</a><br />
+          <a href="/admin/" rel="nofollow">{t(lang, 'footer.edit')}</a></p>
+        </div>
+      </div>
+      <p class="wrap copy">© {new Date().getFullYear()} {settings.legal_name}</p>
+    </footer>
+    <script is:inline>
+      // Keep the menu open on wide screens (the burger is only for phones).
+      (function () {
+        var m = document.querySelector('details.menu');
+        var mq = matchMedia('(min-width: 1000px)');
+        var sync = function () { if (m) m.open = mq.matches; };
+        sync(); mq.addEventListener('change', sync);
+      })();
+    </script>
+  </body>
+</html>

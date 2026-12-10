@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import settings from '../../data/settings.json';
+import { langPaths, path, t, type Locale } from '../../i18n/ui';
+import { getLocalized, getPage, today } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+const { entry: page, fallback } = await getPage(lang, 'events');
+const { Content } = await render(page);
+
+const all = await getLocalized('events', lang);
+const upcoming = all.filter((e) => e.entry.data.date >= today()).sort((a, b) => +a.entry.data.date - +b.entry.data.date);
+const past = all.filter((e) => e.entry.data.date < today()).sort((a, b) => +b.entry.data.date - +a.entry.data.date);
+const loc = t(lang, 'date.locale');
+const day = (d: Date) => d.toLocaleDateString(loc, { day: 'numeric', timeZone: 'Europe/Luxembourg' });
+const mon = (d: Date) => d.toLocaleDateString(loc, { month: 'short', year: 'numeric', timeZone: 'Europe/Luxembourg' });
+const rendered = await Promise.all([...upcoming, ...past].map(async (e) => ({ ...e, Body: (await render(e.entry)).Content })));
+const isPast = (e: { entry: { data: { date: Date } } }) => e.entry.data.date < today();
+---
+<Base lang={lang} title={page.data.title} description={page.data.description} untranslated={fallback}>
+  <section class="narrow">
+    <h1>{page.data.title}</h1>
+    <div class="prose"><Content /></div>
+    <p class="panel"><strong>{t(lang, 'home.meeting')}:</strong> {t(lang, 'home.meetingText')} · {settings.meeting_place}, {settings.meeting_address}</p>
+
+    <h2>{t(lang, 'events.upcoming')}</h2>
+    {upcoming.length === 0 && <p>{t(lang, 'events.none')}</p>}
+    {rendered.filter((e) => !isPast(e)).map(({ entry, Body }) => (
+      <article class="event">
+        <div class="day"><b>{day(entry.data.date)}</b><span>{mon(entry.data.date)}</span></div>
+        <div>
+          <h3>{entry.data.title}</h3>
+          <p class="muted">{[entry.data.time, entry.data.place, entry.data.address].filter(Boolean).join(' · ')}</p>
+          <Body />
+        </div>
+      </article>
+    ))}
+
+    {past.length > 0 && <h2>{t(lang, 'events.past')}</h2>}
+    {rendered.filter(isPast).map(({ entry, Body }) => (
+      <article class="event past">
+        <div class="day"><b>{day(entry.data.date)}</b><span>{mon(entry.data.date)}</span></div>
+        <div>
+          <h3>{entry.data.title}</h3>
+          <p class="muted">{[entry.data.time, entry.data.place].filter(Boolean).join(' · ')}</p>
+          {entry.data.gallery && <a href={path(lang, 'gallery', entry.data.gallery)}>{t(lang, 'nav.gallery')} →</a>}
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>

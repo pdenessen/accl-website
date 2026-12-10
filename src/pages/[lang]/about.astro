@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import settings from '../../data/settings.json';
+import { langPaths, t, type Locale, type UiKey } from '../../i18n/ui';
+import { getPage } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+const { entry: page, fallback } = await getPage(lang, 'about');
+const { Content } = await render(page);
+---
+<Base lang={lang} title={page.data.title} description={page.data.description} untranslated={fallback}>
+  <section class="wrap">
+    <h1>{page.data.title}</h1>
+    <div class="prose"><Content /></div>
+
+    <h2>{t(lang, 'about.committee')}</h2>
+    <ul class="committee">
+      {settings.committee.map((m) => (
+        <li><strong>{m.name}</strong><small>{t(lang, `role.${m.role}` as UiKey)}</small></li>
+      ))}
+    </ul>
+
+    <h2>{t(lang, 'about.press')}</h2>
+    <ul>
+      {settings.press.map((p) => (
+        <li><a href={p.url} rel="noopener">{p.title}</a> <span class="muted">· {p.source}</span></li>
+      ))}
+    </ul>
+  </section>
+</Base>

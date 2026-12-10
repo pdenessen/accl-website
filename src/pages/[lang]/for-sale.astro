@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import settings from '../../data/settings.json';
+import { formatDate, langPaths, t, type Locale } from '../../i18n/ui';
+import { today } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Locale;
+// Ads past their expiry date drop off at the next build.
+const ads = (await getCollection('ads'))
+  .filter((a) => !a.data.expires || a.data.expires >= today())
+  .sort((a, b) => +b.data.date - +a.data.date);
+const items = await Promise.all(ads.map(async (ad) => ({ ad, Body: (await render(ad)).Content })));
+---
+<Base lang={lang} title={t(lang, 'nav.forsale')}>
+  <section class="wrap">
+    <h1>{t(lang, 'nav.forsale')}</h1>
+    <p>{t(lang, 'forsale.intro')}</p>
+    {items.length === 0 && <p>{t(lang, 'forsale.none')}</p>}
+    <div class="grid">
+      {items.map(({ ad, Body }) => (
+        <article class="card" id={ad.id} lang={ad.data.language}>
+          {ad.data.images.length > 0 && (
+            <div class="ad-photos">{ad.data.images.map((src) => <a href={src}><img src={src} alt="" loading="lazy" /></a>)}</div>
+          )}
+          <div class="body">
+            <span class="tag">{t(lang, 'forsale.posted')} {formatDate(lang, ad.data.date)}</span>
+            <h3>{ad.data.title} {ad.data.sold && <span class="badge sold">Sold</span>}</h3>
+            {ad.data.price && <span class="price">{ad.data.price}</span>}
+            <div class="prose"><Body /></div>
+            {ad.data.phone && (
+              <p><strong>{t(lang, 'forsale.contact')}:</strong> {ad.data.seller && `${ad.data.seller}, `}<a href={`tel:${ad.data.phone.replace(/[\s.]/g, '')}`}>{ad.data.phone}</a></p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="panel" style="margin-top:2rem">{t(lang, 'forsale.place')} <a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+  </section>
+</Base>

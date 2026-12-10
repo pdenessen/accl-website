@@ -8,7 +8,7 @@ backend:
   branch: main
   # OAuth helper (Cloudflare Worker "sveltia-cms-auth"). Until it exists,
   # sign in with a GitHub personal access token instead.
-  base_url: https://sveltia-cms-auth.librenxt.workers.dev
+  # base_url: https://sveltia-cms-auth.<your-account>.workers.dev
   commit_messages:
     create: "Ajout {{collection}} « {{slug}} »"
     update: "Modification {{collection}} « {{slug}} »"

@@ -51,3 +51,5 @@ Content imported from the WordPress site still links photos on `andre-citroen-cl
 - Build command: `npm run build`
 - Output directory: `dist`
 - Environment variable: `NODE_VERSION=22`
+
+Step by step: [docs/DEPLOY.md](docs/DEPLOY.md)

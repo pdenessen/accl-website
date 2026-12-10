@@ -177,7 +177,7 @@ collections:
           - { name: membership_fee, label: Cotisation, widget: string }
           - { name: bank_name, label: Banque, widget: string }
           - { name: iban, label: IBAN, widget: string }
-          - { name: membership_form, label: Fiche d'adhésion (PDF), widget: file }
+          - { name: turnstile_site_key, label: "Clé Turnstile (anti-spam, publique)", widget: string, required: false }
           - { name: meeting_place, label: Lieu de réunion, widget: string }
           - { name: meeting_address, label: Adresse de réunion, widget: string }
           - { name: meeting_map, label: Lien carte, widget: string }

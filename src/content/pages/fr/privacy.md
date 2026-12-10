@@ -7,7 +7,7 @@ André Citroën Club asbl, B.P. 43, L-8005 Bertrange, Luxembourg.
 
 ## Données personnelles
 
-Ce site ne dépose pas de cookies de suivi et n’utilise pas d’outil de statistiques publicitaires. Si vous nous écrivez par e-mail, nous utilisons vos données uniquement pour vous répondre et ne les transmettons pas à des tiers.
+Ce site ne dépose pas de cookies de suivi et n’utilise pas d’outil de statistiques publicitaires. Si vous nous écrivez ou remplissez le formulaire d’adhésion, nous utilisons vos données uniquement pour vous répondre et gérer votre adhésion, et ne les transmettons pas à des tiers. Le formulaire est protégé contre le spam par Cloudflare Turnstile.
 
 Les petites annonces sont publiées avec l’accord du vendeur, qui peut en demander le retrait à tout moment.
 

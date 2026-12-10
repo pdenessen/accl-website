@@ -8,21 +8,44 @@
   "membership_fee": "25 €",
   "bank_name": "BGL BNP Paribas",
   "iban": "LU05 0030 5115 4804 0000",
-  "membership_form": "https://www.andre-citroen-club.lu/wp-content/uploads/2018/07/fiche_adhsion_club.pdf",
   "meeting_place": "Restaurant-Brasserie Mess",
   "meeting_address": "57, rue Jean-Pierre Hilger, L-4980 Reckange-sur-Mess",
   "meeting_map": "https://www.openstreetmap.org/search?query=57%20rue%20Jean-Pierre%20Hilger%20Reckange-sur-Mess",
   "logo": "https://www.andre-citroen-club.lu/wp-content/uploads/2018/07/cropped-Logo-ACCL-3.png",
   "hero_image": "https://www.andre-citroen-club.lu/wp-content/uploads/2018/07/cropped-IMG_0976-1.jpg",
   "committee": [
-    { "role": "president", "name": "Marcel Medernach" },
-    { "role": "vicePresident", "name": "Josy Lang" },
-    { "role": "secretary", "name": "Jean Schintgen" },
-    { "role": "assistantSecretary", "name": "Gil Habaru" },
-    { "role": "treasurer", "name": "Pierre Mousel" },
-    { "role": "member", "name": "Alain Girardin" },
-    { "role": "member", "name": "Erik Kugener" },
-    { "role": "member", "name": "Marc Parries" }
+    {
+      "role": "president",
+      "name": "Marcel Medernach"
+    },
+    {
+      "role": "vicePresident",
+      "name": "Josy Lang"
+    },
+    {
+      "role": "secretary",
+      "name": "Jean Schintgen"
+    },
+    {
+      "role": "assistantSecretary",
+      "name": "Gil Habaru"
+    },
+    {
+      "role": "treasurer",
+      "name": "Pierre Mousel"
+    },
+    {
+      "role": "member",
+      "name": "Alain Girardin"
+    },
+    {
+      "role": "member",
+      "name": "Erik Kugener"
+    },
+    {
+      "role": "member",
+      "name": "Marc Parries"
+    }
   ],
   "press": [
     {
@@ -35,5 +58,6 @@
       "source": "Tageblatt, 12.02.2019",
       "url": "https://www.andre-citroen-club.lu/wp-content/uploads/2019/02/Accl-Tageblatt-12022019.jpg"
     }
-  ]
+  ],
+  "turnstile_site_key": ""
 }

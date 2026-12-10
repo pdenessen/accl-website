@@ -63,7 +63,7 @@ section { padding-block: 2.5rem; }
 .menu nav a { color: #fff; text-decoration: none; display: block; padding: .55rem 0; font-weight: 600; }
 .menu nav a[aria-current] { color: var(--yellow); }
 .menu nav .btn { display: inline-block; color: var(--navy-2); margin-top: .5rem; padding: .5rem 1.1rem; }
-@media (min-width: 1000px) {
+@media (min-width: 1200px) {
   .menu, .menu[open] { order: 1; width: auto; }
   .menu summary { display: none; }
   .menu::details-content { content-visibility: visible; display: contents; }
@@ -142,3 +142,17 @@ dialog.lightbox .next { right: 1rem; top: 50%; }
 .site-footer a { color: #fff; }
 .footer-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .copy { opacity: .6; font-size: .85rem; padding-block: 1.5rem; margin-bottom: 0; }
+
+/* Forms */
+.form h2 { margin-top: 0; }
+.form-grid { display: grid; gap: .9rem 1rem; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } .form-grid .wide { grid-column: 1 / -1; } }
+.form label span { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .25rem; }
+.form label small { font-weight: 400; color: var(--muted); }
+.form input, .form textarea { width: 100%; font: inherit; padding: .6rem .75rem; border: 1px solid #cfc9bb; border-radius: 10px; background: #fff; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--navy); outline-offset: 1px; border-color: var(--navy); }
+.form .check { display: flex; gap: .6rem; align-items: flex-start; margin: 1.1rem 0; font-size: .95rem; }
+.form .check input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; flex: none; }
+.form .hp { position: absolute; left: -9999px; }
+.form .btn { font-size: 1rem; cursor: pointer; }
+.cf-turnstile { margin-bottom: 1rem; }

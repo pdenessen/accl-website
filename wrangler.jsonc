@@ -1,14 +1,25 @@
 {
-  // Static site served by Cloudflare Workers (static assets, no server code).
+  // Static site + small Worker for the membership form.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "accl-website",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // /fr/about -> /fr/about/ (Astro builds folder/index.html pages)
     "html_handling": "auto-trailing-slash",
     // unknown URLs show dist/404.html with status 404
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // only the form API runs Worker code; pages are served directly
+    "run_worker_first": ["/api/*"]
+  },
+  // Cloudflare Email Service. Sender domain must be onboarded; on the Free plan
+  // MAIL_TO must be a verified destination address.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@librenxt.eu"] }],
+  "vars": {
+    "MAIL_FROM": "noreply@librenxt.eu",
+    "MAIL_TO": "andrecitroenclub@icloud.com"
   },
   "observability": { "enabled": true }
 }

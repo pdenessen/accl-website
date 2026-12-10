@@ -57,3 +57,21 @@ Built into Sveltia CMS, no config change needed. The API key is entered in the C
 
 Notes: LB machine output needs a native speaker's check before publishing. Each browser needs the key once
 (the secretary too). Dates, photos and prices are copied, not translated.
+
+## 7. Membership e-form
+The form on `/xx/membership/` posts to the Worker (`worker/index.ts`), which e-mails each application
+to `MAIL_TO` (set in `wrangler.jsonc`, now the club iCloud address). No PDF anymore.
+
+1. **Email sending:** Cloudflare dashboard > **Email Service** (Compute & AI > Email) > onboard domain `librenxt.eu`
+   (adds DNS records; sender is `noreply@librenxt.eu`). On the Workers Free plan the recipient must be verified:
+   add `andrecitroenclub@icloud.com` as destination address and click the link in the verification mail.
+2. **Spam protection (Turnstile):** dashboard > **Turnstile** > Add widget, hostname `accl.librenxt.eu`
+   (+ workers.dev URL), mode Managed.
+   - Site key: paste in the CMS > Réglages du club > "Clé Turnstile" (or `src/data/settings.json`).
+   - Secret key: Worker > Settings > Variables and Secrets > Add > type **Secret**, name `TURNSTILE_SECRET`.
+   Until both are set, the form works with only the hidden honeypot field against bots.
+3. Test: send the form, you land on `/xx/membership/thanks/`. Failures go to `/xx/membership/error/`;
+   see Worker > Logs.
+
+To change the recipient, edit `MAIL_TO` in `wrangler.jsonc` (and verify the new address).
+At go-live on andre-citroen-club.lu, change `MAIL_FROM` and `allowed_sender_addresses` to that domain.

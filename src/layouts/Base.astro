@@ -98,7 +98,7 @@ const current = rest.split('/')[0];
       // Keep the menu open on wide screens (the burger is only for phones).
       (function () {
         var m = document.querySelector('details.menu');
-        var mq = matchMedia('(min-width: 1000px)');
+        var mq = matchMedia('(min-width: 1200px)');
         var sync = function () { if (m) m.open = mq.matches; };
         sync(); mq.addEventListener('change', sync);
       })();

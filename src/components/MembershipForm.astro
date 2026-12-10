@@ -1,0 +1,46 @@
+---
+import settings from '../data/settings.json';
+import { t, type Locale, type UiKey } from '../i18n/ui';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fields: Array<[string, 'text' | 'email' | 'tel', boolean, any?]> = [
+  ['first_name', 'text', true, 'given-name'],
+  ['last_name', 'text', true, 'family-name'],
+  ['street', 'text', true, 'street-address'],
+  ['postcode', 'text', true, 'postal-code'],
+  ['town', 'text', true, 'address-level2'],
+  ['country', 'text', false, 'country-name'],
+  ['email', 'email', true, 'email'],
+  ['phone', 'tel', false, 'tel'],
+];
+const label = (k: string) => t(lang, `form.${k}` as UiKey);
+---
+<form class="panel form" method="post" action="/api/membership" id="form">
+  <h2>{t(lang, 'form.title')}</h2>
+  <input type="hidden" name="lang" value={lang} />
+  <div class="form-grid">
+    {fields.map(([name, type, required, ac]) => (
+      <label class={name === 'street' || name === 'email' ? 'wide' : ''}>
+        <span>{label(name)} {!required && <small>({t(lang, 'form.optional')})</small>}</span>
+        <input name={name} type={type} required={required} autocomplete={ac} maxlength="160"
+          value={name === 'country' ? 'Luxembourg' : undefined} />
+      </label>
+    ))}
+    <label class="wide"><span>{label('cars')} <small>({t(lang, 'form.optional')})</small></span>
+      <textarea name="cars" rows="2" maxlength="500"></textarea></label>
+    <label class="wide"><span>{label('message')} <small>({t(lang, 'form.optional')})</small></span>
+      <textarea name="message" rows="3" maxlength="2000"></textarea></label>
+  </div>
+  <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  <label class="check"><input type="checkbox" name="consent" value="yes" required />
+    <span>{t(lang, 'form.consent')}</span></label>
+  {settings.turnstile_site_key && (
+    <>
+      <div class="cf-turnstile" data-sitekey={settings.turnstile_site_key} data-language={lang === 'lb' ? 'fr' : lang}></div>
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    </>
+  )}
+  <button class="btn" type="submit">{t(lang, 'form.submit')}</button>
+  <p class="muted">{t(lang, 'form.after')}</p>
+</form>
